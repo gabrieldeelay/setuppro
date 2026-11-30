@@ -449,6 +449,218 @@ if ($product_id) {
     }
 
     .orders-shell{display:block!important;width:100%;max-width:1280px;padding:30px 24px 56px}.orders-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px!important;color:#f8fafc!important;font-size:28px!important;font-weight:800!important;letter-spacing:-.03em}.orders-heading #create_new button{min-height:40px;border-radius:10px!important}.orders-cleanup{min-height:40px;padding:0 14px;border:1px solid #475569;border-radius:10px;background:#172033;color:#dbeafe;font-size:13px;font-weight:750;transition:.18s}.orders-cleanup:hover{border-color:#60a5fa;background:#1e293b;color:#fff}.orders-cleanup:disabled{cursor:wait;opacity:.58}.orders-cleanup-feedback{display:none;margin:0 0 14px;padding:11px 13px;border:1px solid #334155;border-radius:10px;background:#111827;color:#cbd5e1;font-size:13px}.orders-cleanup-feedback.success{display:block;border-color:rgba(16,185,129,.46);background:rgba(6,78,59,.3);color:#a7f3d0}.orders-cleanup-feedback.error{display:block;border-color:rgba(248,113,113,.46);background:rgba(127,29,29,.25);color:#fecaca}.orders-filter{margin-bottom:14px!important;padding:16px;border:1px solid #2d3748;border-radius:14px;background:linear-gradient(145deg,rgba(30,41,59,.72),rgba(17,24,39,.96))}.orders-filter input,.orders-filter select{min-height:42px!important;margin-top:0!important;border:1px solid #3f4d63!important;border-radius:9px!important;background:#111827!important;color:#f8fafc!important;box-shadow:none!important}.orders-filter input:focus,.orders-filter select:focus{border-color:#8b5cf6!important;box-shadow:0 0 0 3px rgba(139,92,246,.14)!important}.orders-table-card{overflow:hidden;border:1px solid #2d3748!important;border-radius:14px!important;background:#151b27!important;box-shadow:0 16px 38px rgba(0,0,0,.14)!important}.orders-empty{height:150px;padding:28px!important;color:#94a3b8!important;font-size:14px;font-weight:600;vertical-align:middle!important}.orders-empty:before{display:block;margin:0 auto 9px;content:'⌕';color:#8b5cf6;font-size:32px;line-height:1}.orders-pagination{min-height:50px}@media(max-width:700px){.orders-shell{padding:22px 14px 44px}.orders-heading{align-items:stretch;flex-direction:column;font-size:24px!important}.orders-heading #create_new,.orders-heading #create_new button,.orders-cleanup{width:100%}.orders-filter{padding:13px}}
+    .orders-shell .order-tools {
+        gap: 8px;
+        margin: 0 0 12px;
+        padding: 12px 14px;
+        background: #151b27;
+        border-color: #2d3748;
+    }
+
+    .orders-shell .order-tools strong {
+        margin-inline-end: auto;
+        color: #e9e4ff;
+        font-size: 13px;
+    }
+
+    .orders-shell .order-tools button {
+        min-height: 34px;
+        padding: 6px 10px;
+        border-color: #3f4a60;
+        background: #202838;
+        font-weight: 600;
+    }
+
+    .orders-shell .order-tools button:not(:disabled):hover { background: #303b53; }
+    .orders-shell .order-tools #order-download:not(:disabled) {
+        background: #6235bf;
+        border-color: #8b5cf6;
+    }
+    .orders-shell .order-tools #order-download:not(:disabled):hover { background: #7242d5; }
+    .orders-shell .order-tools #order-delete:not(:disabled) {
+        background: #48232d;
+        border-color: #854151;
+        color: #fecdd3;
+    }
+    .orders-shell .order-tools #order-delete:not(:disabled):hover { background: #602a39; }
+    .orders-shell .order-tools-status { color: #aab7ce; }
+    .orders-table-card { container: orders-list / inline-size; }
+
+    .orders-table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        white-space: normal;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 12px 9px;
+        text-align: start;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    .orders-table th:first-child,
+    .orders-table td:first-child { text-align: center; }
+    .orders-table th:nth-child(1) { width: 4%; }
+    .orders-table th:nth-child(2) { width: 16%; }
+    .orders-table th:nth-child(3) { width: 10%; }
+    .orders-table th:nth-child(4) { width: 15%; }
+    .orders-table th:nth-child(5) { width: 11%; }
+    .orders-table th:nth-child(6) { width: 9%; }
+    .orders-table th:nth-child(7) { width: 9%; }
+    .orders-table th:nth-child(8) { width: 13%; }
+    .orders-table th:nth-child(9) { width: 13%; }
+
+    .orders-table .orders-total {
+        color: #e5e9f5;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .orders-table tbody .orders-empty {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .orders-table .order-select { vertical-align: middle; }
+    .orders-table .order-select-label { display: none; }
+    .orders-table .view_numbers {
+        max-width: 100%;
+        min-height: 32px;
+        padding: 5px 7px;
+        font-size: 12px;
+        white-space: normal;
+        line-height: 1.3;
+    }
+
+    .orders-status-stack { display: grid; justify-items: start; gap: 4px; }
+    .orders-table .badge {
+        display: inline-block;
+        padding: 4px 6px;
+        font-size: 11px;
+        line-height: 1.25;
+        text-transform: none;
+        white-space: normal;
+    }
+    .orders-table .aprovar { margin-top: 0; cursor: pointer; }
+
+    .orders-row-actions,
+    .orders-action-list { display: grid; gap: 4px; }
+
+    .orders-row-actions .orders-action {
+        display: block;
+        width: 100%;
+        padding: 5px 6px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #cbd5e1;
+        cursor: pointer;
+        font-size: 12px;
+        line-height: 1.35;
+        text-align: start;
+        text-decoration: none;
+    }
+
+    .orders-row-actions .orders-action:hover,
+    .orders-row-actions .orders-action:focus-visible {
+        background: #282f43;
+        color: #fff;
+    }
+    .orders-row-actions .orders-action-primary {
+        border-color: #454064;
+        background: #28243e;
+        color: #ede9fe;
+        font-weight: 700;
+    }
+    .orders-row-actions summary.orders-action { display: list-item; }
+    .orders-row-actions .orders-action-danger { color: #fda4af; }
+    .orders-action-list {
+        margin-top: 3px;
+        padding: 3px;
+        border: 1px solid #353e50;
+        border-radius: 8px;
+        background: #161b26;
+    }
+
+    @container orders-list (max-width: 839px) {
+        .orders-table,
+        .orders-table thead,
+        .orders-table tbody { display: block; }
+
+        .orders-table thead th:not(:first-child) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .orders-table thead th:first-child {
+            display: block;
+            width: auto;
+            padding: 10px 14px;
+            text-align: start;
+        }
+
+        .orders-table .order-select-label {
+            display: inline;
+            margin-inline-start: 5px;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .orders-table tbody tr {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+            padding: 14px;
+        }
+
+        .orders-table tbody td { max-width: none; padding: 0; }
+        .orders-table tbody td:first-child:not(.orders-empty) {
+            position: absolute;
+            inset: 15px auto auto 14px;
+        }
+        .orders-table .orders-order {
+            grid-column: 1 / -1;
+            padding-inline-start: 30px;
+        }
+
+        .orders-table td[data-label]::before {
+            display: block;
+            margin-bottom: 3px;
+            color: #aab7ce;
+            content: attr(data-label);
+            font-size: 11px;
+        }
+
+        .orders-table .orders-action-cell,
+        .orders-table .orders-empty { grid-column: 1 / -1; }
+        .orders-table .orders-action-cell { padding-top: 9px; border-top: 1px solid #353e50; }
+        .orders-table .orders-empty { display: grid; align-content: center; }
+        .orders-row-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .orders-row-actions:has(details[open]) details { grid-column: 1 / -1; }
+        .orders-row-actions:has(details[open]) .orders-action-primary { grid-column: 1 / -1; }
+        .orders-action-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .orders-row-actions .orders-action { padding: 8px; }
+    }
+
+    @media (max-width: 700px) {
+        .orders-shell .order-tools {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .orders-shell .order-tools strong,
+        .orders-shell .order-tools-status { grid-column: 1 / -1; }
+        .orders-shell .order-tools button { min-height: 42px; }
+    }
+
 </style>
 <main class="h-full pb-16 overflow-y-auto">
     <div class="container grid px-6 mx-auto orders-shell">
@@ -531,24 +743,27 @@ if ($product_id) {
         <div class="w-full overflow-hidden rounded-lg shadow-xs orders-table-card">
             <div class="w-full overflow-x-auto">
 
-                <table class="w-full whitespace-no-wrap">
-                    <thead>
-                        <tr
+                <table class="w-full orders-table" role="table" aria-label="Pedidos">
+                    <thead role="rowgroup">
+                        <tr role="row"
                             class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                            <th class="px-4 py-3"><input type="checkbox" class="order-select" id="order-select-page" aria-label="Selecionar pedidos desta página"></th>
-                            <th class="px-4 py-3">Pedido</th>
-                            <th class="px-4 py-3">Reserva</th>
-                            <th class="px-4 py-3">Cliente</th>
-                            <th class="px-4 py-3">Números</th>
-                            <th class="px-4 py-3">Total</th>
-                            <th class="px-4 py-3">Pagamento</th>
-                            <th class="px-4 py-3">Status</th>
-                            <th class="px-4 py-3">Ação</th>
+                            <th scope="col" role="columnheader">
+                                <input type="checkbox" class="order-select" id="order-select-page" aria-label="Selecionar pedidos desta página">
+                                <label for="order-select-page" class="order-select-label">Selecionar página</label>
+                            </th>
+                            <th scope="col" role="columnheader">Pedido</th>
+                            <th scope="col" role="columnheader">Reserva</th>
+                            <th scope="col" role="columnheader">Cliente</th>
+                            <th scope="col" role="columnheader">Números</th>
+                            <th scope="col" role="columnheader">Total</th>
+                            <th scope="col" role="columnheader">Pagamento</th>
+                            <th scope="col" role="columnheader">Status</th>
+                            <th scope="col" role="columnheader">Ações</th>
 
 
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                    <tbody role="rowgroup" class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                         <?php
         $perPage = 20;
         $page = max(1, (int) ($_GET['pg'] ?? 1));
@@ -591,9 +806,9 @@ if ($product_id) {
         while ($row = $qry->fetch_assoc()) {
             $i++;
         ?>
-                        <tr class="text-gray-700 dark:text-gray-400">
-                            <td class="px-4 py-3"><input type="checkbox" class="order-select order-select-row" value="<?= (int) $row['id'] ?>" aria-label="Selecionar pedido <?= (int) $row['id'] ?>"></td>
-                            <td class="px-4 py-3 text-sm">
+                        <tr role="row" class="text-gray-700 dark:text-gray-400">
+                            <td role="cell"><input type="checkbox" class="order-select order-select-row" value="<?= (int) $row['id'] ?>" aria-label="Selecionar pedido <?= (int) $row['id'] ?>"></td>
+                            <td role="cell" class="text-sm orders-order">
                                 <div class="schedule__details">
                                     <div class="schedule__product">
                                         #<?= $row['id'] ?>
@@ -608,12 +823,12 @@ if ($product_id) {
                             </td>
 
 
-                            <td class="px-4 py-3 text-sm"><?= date('d/m/Y H:i', strtotime($row['date_created'])) ?></td>
+                            <td role="cell" class="text-sm" data-label="Reserva"><?= date('d/m/Y H:i', strtotime($row['date_created'])) ?></td>
 
 
 
 
-                            <td class="px-4 py-3 text-sm"><?= ucwords($row['firstname'] . ' ' . $row['lastname']) ?>
+                            <td role="cell" class="text-sm" data-label="Cliente"><?= ucwords($row['firstname'] . ' ' . $row['lastname']) ?>
                             </td>
 
 
@@ -621,28 +836,28 @@ if ($product_id) {
 
 
 
-                            <td class="px-4 py-3 text-sm order_numbers">
+                            <td role="cell" class="text-sm order_numbers" data-label="Números">
 
 
                                 <button class="style-0 view_numbers" type="button" data-bs-toggle="modal"
                                     data-bs-target="#numbersModal" id="" data-id="<?= $row['id'] ?>">
-                                    <span class="style-1">👀 Ver números </span>
+                                    <span class="style-1">Ver números</span>
 
                                 </button>
                             </td>
 
 
-                            <td class="px-4 py-3 text-sm">R$<?= number_format($row['total_amount'], 2, ',', '.') ?></td>
+                            <td role="cell" class="text-sm orders-total" data-label="Total">R$<?= number_format($row['total_amount'], 2, ',', '.') ?></td>
 
-                            <td class="px-4 py-3 text-sm"><?= htmlspecialchars($payment_methods[$row['payment_method']] ?? ($row['payment_method'] ?: 'Não informado'), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td role="cell" class="text-sm" data-label="Pagamento"><?= htmlspecialchars($payment_methods[$row['payment_method']] ?? ($row['payment_method'] ?: 'Não informado'), ENT_QUOTES, 'UTF-8') ?></td>
 
-                            <td class="px-4 py-3 text-sm">
+                            <td role="cell" class="text-sm" data-label="Status">
                                 <?php if ($row['status'] == 1) : ?>
-                                <div class="flex items-center  flex-col text-sm">
+                                <div class="orders-status-stack">
                                     <span class="badge badge-primary bg-red-500 pendente" data-id="<?= $row['id'] ?>">⏳
                                         aguardando</span>
                                     <span class="badge badge-primary bg-red-500 aprovar"
-                                      data-id="<?= $row['id'] ?>">🔓 Aprovar Ped </span>
+                                      data-id="<?= $row['id'] ?>">Aprovar pedido</span>
                                 </div>
                                 <?php elseif ($row['status'] == 2) : ?>
                                 <span class="badge badge-success bg-green-500 pago" data-id="<?= $row['id'] ?>">✔
@@ -654,8 +869,8 @@ if ($product_id) {
                             </td>
 
 
-                            <td class="px-4 py-3">
-                                <div class="flex items-center space-x-2 text-sm">
+                            <td role="cell" class="orders-action-cell">
+                                <div class="orders-row-actions">
                                     <?php
                                     
                                     $phone = $row['phone'];
@@ -685,67 +900,20 @@ if ($product_id) {
                                     $href = "https://api.whatsapp.com/send?phone=55$phone&text=$text";
                                     ?>
 
-                                    <a href="/compra/<?=$row['order_token']?>" target="_blank">
-                                        <button
-                                            class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                            aria-label="View">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="green" class="bi bi-qr-code" viewBox="0 0 16 16">
-  <path d="M2 2h2v2H2z"/>
-  <path d="M6 0v6H0V0zM5 1H1v4h4zM4 12H2v2h2z"/>
-  <path d="M6 10v6H0v-6zm-5 1v4h4v-4zm11-9h2v2h-2z"/>
-  <path d="M10 0v6h6V0zm5 1v4h-4V1zM8 1V0h1v2H8v2H7V1zm0 5V4h1v2zM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8zm0 0v1H2V8H1v1H0V7h3v1zm10 1h-1V7h1zm-1 0h-1v2h2v-1h-1zm-4 0h2v1h-1v1h-1zm2 3v-1h-1v1h-1v1H9v1h3v-2zm0 0h3v1h-2v1h-1zm-4-1v1h1v-2H7v1z"/>
-  <path d="M7 12h1v3h4v1H7zm9 2v2h-3v-1h2v-1z"/>
-</svg> </button>
-                                    </a>
-                                    <a href="<?= $href ?>" target="_blank">
-                                        <button
-                                            class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                            aria-label="View">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                fill="green" class="bi bi-whatsapp" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
-                                            </svg> </button>
-                                    </a>
-
-
-                                    <a href="./?page=orders/view_order&id=<?= $row['id'] ?>">
-                                        <button
-                                            class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                            aria-label="View">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                class="w-6 h-6">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z">
-                                                </path>
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            </svg>
-                                        </button>
-                                    </a>
-
-
-
-
-
-                                    <a class="delete_pedido" href="javascript:void(0)" @click="openModal"
-                                        data-id="<?= $row['id'] ?>">
-                                        <button
-                                            class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                            aria-label="Delete">
-                                            <svg class="w-5 h-5" aria-hidden="true" fill="currentColor"
-                                                viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                    d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                        </button>
-                                    </a>
-                                    <button type="button" class="receipt-action order-receipt-download" data-id="<?= (int) $row['id'] ?>">PDF</button>
-                                    <a class="receipt-action" href="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>admin/orders/tools.php?action=preview&amp;id=<?= (int) $row['id'] ?>" target="_blank" rel="noopener">Ver comprovante</a>
-                                    <?php if ((int) $row['status'] === 2): ?><button type="button" class="receipt-action order-receipt-declare" data-id="<?= (int) $row['id'] ?>">Registrar entrega</button><?php endif; ?>
-
+                                    <a class="orders-action orders-action-primary" href="./?page=orders/view_order&amp;id=<?= (int) $row['id'] ?>">Ver pedido</a>
+                                    <details>
+                                        <summary class="orders-action">Mais ações</summary>
+                                        <div class="orders-action-list">
+                                            <a class="orders-action" href="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>admin/orders/tools.php?action=preview&amp;id=<?= (int) $row['id'] ?>" target="_blank" rel="noopener">Ver comprovante</a>
+                                            <button type="button" class="orders-action order-receipt-download" data-id="<?= (int) $row['id'] ?>">Baixar PDF</button>
+                                            <?php if ((int) $row['status'] === 2): ?>
+                                            <button type="button" class="orders-action order-receipt-declare" data-id="<?= (int) $row['id'] ?>">Registrar entrega</button>
+                                            <?php endif; ?>
+                                            <a class="orders-action" href="/compra/<?=$row['order_token']?>" target="_blank" rel="noopener">Página da compra</a>
+                                            <a class="orders-action" href="<?= $href ?>" target="_blank" rel="noopener">WhatsApp</a>
+                                            <button type="button" class="orders-action orders-action-danger delete_pedido" @click="openModal" data-id="<?= (int) $row['id'] ?>">Excluir pedido</button>
+                                        </div>
+                                    </details>
                                 </div>
                             </td>
 
@@ -753,8 +921,8 @@ if ($product_id) {
                         <?php } ?>
 
                         <?php if ($records == 0) : ?>
-                        <tr>
-                            <td class="text-center orders-empty" colspan="12">Nenhum pedido encontrado para os filtros selecionados.</td>
+                        <tr role="row">
+                            <td role="cell" class="orders-empty" colspan="9">Nenhum pedido encontrado para os filtros selecionados.</td>
                         </tr>
                         <?php endif; ?>
                     </tbody>
@@ -1147,4 +1315,3 @@ if ($product_id) {
 </script>
 
 <?php require __DIR__ . '/bulk_controls.php'; ?>
-
