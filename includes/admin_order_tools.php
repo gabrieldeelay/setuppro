@@ -52,7 +52,7 @@ function admin_receipt_html(array $order, array $customer, $siteName, $host, arr
     foreach (['Nome completo' => trim(($customer['firstname'] ?? '') . ' ' . ($customer['lastname'] ?? '')), 'CPF / CNPJ' => $customer['cpf'] ?? '', 'Telefone' => $customer['phone'] ?? '', 'E-mail' => $customer['email'] ?? '', 'Endereço' => $customer['address'] ?? ''] as $label => $value) {
         if (trim((string) $value) !== '') { $rows .= '<tr><td class="label">' . $e($label) . '</td><td>' . $e($value) . '</td></tr>'; }
     }
-    $declarationHtml = '<p>Após a confirmação do pagamento, o produto digital é entregue ao cliente para uso no site, onde a entrega e a utilização podem ser consultadas.</p>';
+    $declarationHtml = '<p>Após a confirmação do pagamento, o produto é entregue ao cliente e usufruído automaticamente, onde a entrega e a utilização podem ser consultadas.</p>';
     if ($declaration && (int) $order['status'] === 2) {
         $declarationHtml = '<p>Produto digital entregue e utilizado pelo cliente. Os registros de entrega e utilização podem ser consultados no site.</p>';
         $purpose = trim((string) ($declaration['purpose'] ?? ''));
