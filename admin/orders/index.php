@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/includes/admin_order_tools.php';
 
 function strcasecmp_utf8($str1, $str2)
 {
@@ -23,6 +24,7 @@ $payment_methods = [
     'OpenPix' => 'OpenPix / Woovi',
     'Pay2m' => 'Pay2M',
     'VenoPag' => 'VenoPag',
+    'BSPay' => 'BSPay',
     'Manual' => 'Manual',
 ];
 $payment_method = isset($_GET['payment_method'], $payment_methods[$_GET['payment_method']]) ? $_GET['payment_method'] : '';
@@ -533,6 +535,7 @@ if ($product_id) {
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                            <th class="px-4 py-3"><input type="checkbox" class="order-select" id="order-select-page" aria-label="Selecionar pedidos desta página"></th>
                             <th class="px-4 py-3">Pedido</th>
                             <th class="px-4 py-3">Reserva</th>
                             <th class="px-4 py-3">Cliente</th>
@@ -551,41 +554,7 @@ if ($product_id) {
         $page = max(1, (int) ($_GET['pg'] ?? 1));
         $offset = $perPage * ($page - 1);
         $i = 1;
-        $where = '';
-
-        if ($product_id) {
-            $where .= ' AND o.product_id = \'' . $conn->real_escape_string($product_id) . '\'';
-        }
-
-        if ($status_id) {
-            $where .= ' AND o.status = \'' . $conn->real_escape_string($status_id) . '\'';
-        }
-
-        if ($payment_method) {
-            $where .= ' AND o.payment_method = \'' . $conn->real_escape_string($payment_method) . '\'';
-        }
-
-        if ($start_date || $end_date) {
-            $where .= ' AND o.date_created BETWEEN \'' . $conn->real_escape_string($start_date) . ' 00:00:00\' AND \'' . $conn->real_escape_string($end_date) . ' 23:59:59\'';
-        }
-
-        if ($order) {
-            $where .= ' AND o.id = \'' . $conn->real_escape_string($order) . '\'';
-        }
-
-        if ($name) {
-            $escaped_name = $conn->real_escape_string($name);
-            $where .= " AND (cl.firstname LIKE '%{$escaped_name}%' OR cl.lastname LIKE '%{$escaped_name}%' OR CONCAT(cl.firstname, ' ', cl.lastname) LIKE '%{$escaped_name}%')";
-        }
-
-        if ($order_number) {
-            $escaped_order_number = $conn->real_escape_string($order_number);
-            $where .= " AND FIND_IN_SET('{$escaped_order_number}', o.order_numbers)";
-        }
-
-        if ($customer_phone) {
-            $where .= " AND cl.phone LIKE '%" . $conn->real_escape_string($customer_phone) . "%'";
-        }
+        $where = ' AND ' . admin_order_where($conn, $_GET);
 
         $orderBy = [
             'newest' => 'o.date_created DESC, o.id DESC',
@@ -623,6 +592,7 @@ if ($product_id) {
             $i++;
         ?>
                         <tr class="text-gray-700 dark:text-gray-400">
+                            <td class="px-4 py-3"><input type="checkbox" class="order-select order-select-row" value="<?= (int) $row['id'] ?>" aria-label="Selecionar pedido <?= (int) $row['id'] ?>"></td>
                             <td class="px-4 py-3 text-sm">
                                 <div class="schedule__details">
                                     <div class="schedule__product">
@@ -772,15 +742,9 @@ if ($product_id) {
                                             </svg>
                                         </button>
                                     </a>
-                                    <a class="imprimir_pedido" target="_blank"
-                                        href="/admin/reportCompra.php?id=<?= $row['id'] ?>">
-                                        <button
-                                            class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                            aria-label="Delete">
-                                            <i class="fa-duotone fa-print w-5 h-5" style="font-size:20px"></i>
-
-                                        </button>
-                                    </a>
+                                    <button type="button" class="receipt-action order-receipt-download" data-id="<?= (int) $row['id'] ?>">PDF</button>
+                                    <a class="receipt-action" href="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>admin/orders/tools.php?action=preview&amp;id=<?= (int) $row['id'] ?>" target="_blank" rel="noopener">Ver comprovante</a>
+                                    <?php if ((int) $row['status'] === 2): ?><button type="button" class="receipt-action order-receipt-declare" data-id="<?= (int) $row['id'] ?>">Registrar entrega</button><?php endif; ?>
 
                                 </div>
                             </td>
@@ -1181,3 +1145,6 @@ if ($product_id) {
         }
     });
 </script>
+
+<?php require __DIR__ . '/bulk_controls.php'; ?>
+

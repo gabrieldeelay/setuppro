@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/includes/admin_order_tools.php';
 
 
 
@@ -8,35 +9,27 @@ $customer_phone = (isset($_GET['customer_phone']) ? $_GET['customer_phone'] : ''
 $customer_cpf = (isset($_GET['customer_cpf']) ? $_GET['customer_cpf'] : '');
 $customer_email = (isset($_GET['customer_email']) ? $_GET['customer_email'] : '');
 echo '<style>' . "\r\n" . '.order_numbers{white-space:normal}tr.text-gray-700.dark\\:text-gray-400{vertical-align:text-bottom}.exportar-contatos{display:inline-block;margin-bottom:10px}@media all and (max-width:40em){.filtro-busca{display:block!important}}span#approve-payment{background:#2271b1;padding:6px;display:inline-block;margin-top:6px;border-radius:4px;color:#fff;cursor:pointer}td.px-4.py-3.text-sm{max-width:240px;text-wrap:pretty}.customer-tools{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:12px;align-items:stretch;margin:4px 0 16px}.customer-import{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #334155;border-radius:12px;background:#151b27}.customer-import input{min-width:0;flex:1;color:#cbd5e1;font-size:12px}.customer-import button{white-space:nowrap}.customer-import-feedback{display:none;margin-bottom:14px;padding:11px 13px;border-radius:9px;font-size:12px}.customer-import-feedback.success{display:block;background:#064e3b;color:#d1fae5}.customer-import-feedback.error{display:block;background:#7f1d1d;color:#fee2e2}@media only screen and (max-width:760px){.fb-2{margin-top:10px;width:100%}.customer-tools{grid-template-columns:1fr}.customer-import{align-items:stretch;flex-direction:column}.customer-import button,.exportar-contatos{width:100%}}' . "\r\n" . '</style>' . "\r\n\r\n" . '<main class="h-full pb-16 overflow-y-auto">' . "\r\n\t" . '<div class="container grid px-6 mx-auto">' . "\r\n\t\t" . '<h2 class="my-6 text-2xl font-semibold text-gray-700 dark:text-gray-200">' . "\r\n\t\t" . 'Clientes <a href="./?page=customers/manage_customer" id="create_new"><button class="px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">' . "\r\n\t\t\t" . 'Cadastrar novo' . "\r\n\t\t" . '</button></a>' . "\r\n\t" . '</h2>' . "\r\n\t\r\n\t" . '<form action="" id="filter-form" style="margin-bottom:10px" method="GET">' . "\r\n\t\t" . '<div class="flex filtro-busca">' . "\r\n\t\t\t" . '<input name="customer_name" id="customer_name" value="';
-echo $customer_name;
+echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 echo '" class="mr-2 block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Pesquisar por nome">' . "\r\n\t\t\t" . '<input name="customer_phone" id="customer_phone" value="';
-echo $customer_phone;
+echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 echo '" class="mr-2 block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Pesquisar por telefone">' . "\r\n\t\t\t" . '<input name="customer_cpf" id="customer_cpf" value="';
-echo $customer_cpf;
+echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 echo '" class="mr-2 block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Pesquisar por CPF" maxlength="14" pattern=".{14,}" placeholder="000.000.000-00" onkeydown="javascript: fMasc( this, mCPF );">' . "\r\n\t\t\t" . '<input name="customer_email" id="customer_email" value="';
-echo $customer_email;
+echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 echo '" class="mr-2 block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Pesquisar por email">' . "\r\n\t\t\t" . '<button class="fb-2 px-5 py-3 font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple filtrar"> Filtrar</button>' . "\r\n\t\t" . '</div>' . "\r\n\t" . '</form>' . "\t\r\n\t" . '<div class="customer-tools"><button class="px-5 py-3 font-medium leading-5 text-white bg-purple-600 border border-transparent rounded-lg exportar-contatos" onclick="export_customers();">Exportar clientes</button><form id="import-customers-form" class="customer-import" enctype="multipart/form-data"><input type="file" name="customer_file" id="customer_file" accept=".csv,text/csv" required><button type="submit" class="px-5 py-3 font-medium leading-5 text-white bg-purple-600 border border-transparent rounded-lg">Importar CSV</button></form></div><div id="customer-import-feedback" class="customer-import-feedback" role="status"></div>' . "\r\n\t" . '<div class="w-full overflow-hidden rounded-lg shadow-xs">' . "\r\n\t\t" . '<div class="w-full overflow-x-auto">' . "\r\n\t\t\t" . '<table class="w-full whitespace-no-wrap">' . "\r\n\t\t\t\t" . '<thead>' . "\r\n\t\t\t\t\t" . '<tr' . "\r\n\t\t\t\t\t" . 'class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"' . "\r\n\t\t\t\t\t" . '>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">Foto</th>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">Nome</th>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">E-mail</th>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">Telefone</th>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">Data de cadastro</th>' . "\r\n\t\t\t\t\t" . '<th class="px-4 py-3">Ação</th>' . "\r\n\t\t\t\t" . '</tr>' . "\r\n\t\t\t" . '</thead>' . "\r\n\t\t\t" . '<tbody' . "\r\n\t\t\t" . 'class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">' . "\r\n\t\t\t";
 $perPage = 20;
-$page = (isset($_GET['pg']) ? $_GET['pg'] : 1);
+$page = max(1, (int) ($_GET['pg'] ?? 1));
 $offset = $perPage * ($page - 1);
 $i = 1;
-$where = '';
-
-if ($customer_name) {
-	$where = 'WHERE CONCAT(firstname, \'\', lastname) LIKE \'%' . $customer_name . '%\'';
+$conditions = admin_name_conditions($conn, $customer_name);
+foreach (['phone' => $customer_phone, 'cpf' => $customer_cpf, 'email' => $customer_email] as $field => $value) {
+    if (trim((string) $value) !== '') {
+        $value = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], trim((string) $value));
+        $value = $conn->real_escape_string($value);
+        $conditions[] = "{$field} LIKE '%{$value}%' ESCAPE '!'";
+    }
 }
-
-if ($customer_phone) {
-	$where = 'WHERE phone LIKE \'%' . $customer_phone . '%\'';
-}
-
-if ($customer_cpf) {
-	$where = 'WHERE cpf LIKE \'%' . $customer_cpf . '%\'';
-}
-
-if ($customer_email) {
-	$where = 'WHERE email LIKE \'%' . $customer_email . '%\'';
-}
+$where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
 $qry = $conn->query('SELECT *, concat(firstname,\' \', lastname) as `name`' . "\r\n\t\t\t" . 'from `customer_list`' . "\r\n\t\t\t" . $where . "\r\n\t\t\t" . 'order by `name` asc LIMIT ' . $perPage . ' OFFSET ' . $offset);
 $totalResults = $conn->query('SELECT * FROM customer_list ' . $where)->num_rows;
@@ -67,13 +60,13 @@ if (0 < $totalPages) {
 
 	if (1 < $page) {
 		echo "\t\t\t" . '<a href=\'./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page - 1;
 		echo '\'><li>' . "\r\n" . '                <button' . "\r\n" . '                class="px-3 py-1 rounded-md rounded-l-lg focus:outline-none focus:shadow-outline-purple"' . "\r\n" . '                aria-label="Previous"' . "\r\n" . '                >' . "\r\n" . '                <svg' . "\r\n" . '                class="w-4 h-4 fill-current"' . "\r\n" . '                aria-hidden="true"' . "\r\n" . '                viewBox="0 0 20 20"' . "\r\n" . '                >' . "\r\n" . '                <path' . "\r\n" . '                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"' . "\r\n" . '                clip-rule="evenodd"' . "\r\n" . '                fill-rule="evenodd"' . "\r\n" . '                ></path>' . "\r\n" . '            </svg>' . "\r\n" . '        </button>' . "\r\n" . '    </li></a>' . "\r\n";
@@ -83,13 +76,13 @@ if (0 < $totalPages) {
 
 	if (3 < $page) {
 		echo '        <a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=1"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">1</button></li></a>' . "\r\n" . '    <li class="dots">...</li>' . "\r\n" . '    ';
 	}
 
@@ -97,13 +90,13 @@ if (0 < $totalPages) {
 
 	if (0 < ($page - 2)) {
 		echo '        <a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page - 2;
 		echo '"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -115,13 +108,13 @@ if (0 < $totalPages) {
 
 	if (0 < ($page - 1)) {
 		echo "\t\t" . '<a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page - 1;
 		echo '"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -130,13 +123,13 @@ if (0 < $totalPages) {
 	}
 
 	echo "\r\n" . '  <a href="./?page=customers&customer_name=';
-	echo $customer_name;
+	echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 	echo '&customer_phone=';
-	echo $customer_phone;
+	echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 	echo '&customer_email=';
-	echo $customer_email;
+	echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 	echo '&customer_cpf=';
-	echo $customer_cpf;
+	echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 	echo '&pg=';
 	echo $page;
 	echo '">' . "\r\n" . '    <li>' . "\r\n" . '    <button class="px-3 py-1 text-white transition-colors duration-150 bg-purple-600 border border-r-0 border-purple-600 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -145,13 +138,13 @@ if (0 < $totalPages) {
 
 	if (($page + 1) < ($totalPages + 1)) {
 		echo "\t\t" . '<a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page + 1;
 		echo '"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -163,13 +156,13 @@ if (0 < $totalPages) {
 
 	if (($page + 2) < ($totalPages + 1)) {
 		echo "\t" . '<a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page + 2;
 		echo '"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -181,13 +174,13 @@ if (0 < $totalPages) {
 
 	if ($page < ($totalPages - 2)) {
 		echo '<li class="dots">...</li>' . "\r\n" . '<a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $totalPages;
 		echo '"><li><button class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">';
@@ -199,13 +192,13 @@ if (0 < $totalPages) {
 
 	if ($page < $totalPages) {
 		echo '    <a href="./?page=customers&customer_name=';
-		echo $customer_name;
+		echo htmlspecialchars((string) $customer_name, ENT_QUOTES, 'UTF-8');
 		echo '&customer_phone=';
-		echo $customer_phone;
+		echo htmlspecialchars((string) $customer_phone, ENT_QUOTES, 'UTF-8');
 		echo '&customer_email=';
-		echo $customer_email;
+		echo htmlspecialchars((string) $customer_email, ENT_QUOTES, 'UTF-8');
 		echo '&customer_cpf=';
-		echo $customer_cpf;
+		echo htmlspecialchars((string) $customer_cpf, ENT_QUOTES, 'UTF-8');
 		echo '&pg=';
 		echo $page + 1;
 		echo '"><li>' . "\r\n" . '    <button' . "\r\n" . '    class="px-3 py-1 rounded-md rounded-r-lg focus:outline-none focus:shadow-outline-purple"' . "\r\n" . '    aria-label="Next"' . "\r\n" . '    >' . "\r\n" . '    <svg' . "\r\n" . '    class="w-4 h-4 fill-current"' . "\r\n" . '    aria-hidden="true"' . "\r\n" . '    viewBox="0 0 20 20"' . "\r\n" . '    >' . "\r\n" . '    <path' . "\r\n" . '    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"' . "\r\n" . '    clip-rule="evenodd"' . "\r\n" . '    fill-rule="evenodd"' . "\r\n" . '    ></path>' . "\r\n" . '</svg>' . "\r\n" . '</button>' . "\r\n" . '</li>' . "\r\n" . '</a>' . "\r\n";
@@ -252,3 +245,4 @@ $(function () {
     });
 });
 </script>
+
